@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create vite@latest . -- --template react 2>&1)",
+      "Bash(npm run dev 2>&1)"
+    ]
+  }
+}
