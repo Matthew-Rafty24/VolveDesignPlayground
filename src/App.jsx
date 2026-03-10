@@ -19,11 +19,33 @@ import {
 } from "@/components/ui/menu"
 import WelcomePage from "@/pages/WelcomePage"
 import CanvasPage from "@/pages/CanvasPage"
+import NotificationsPage from "@/pages/NotificationsPage"
+import Notifications2Page from "@/pages/Notifications2Page"
+import ProductDemoPage from "@/pages/ProductDemoPage"
+import BidDetailPage from "@/pages/BidDetailPage"
+import RfpAreaPage from "@/pages/RfpAreaPage"
+import BidEvalPage from "@/pages/BidEvalPage"
+import AlertDialogDemoPage from "@/pages/AlertDialogDemoPage"
+import DeviationsPage from "@/pages/DeviationsPage"
+import BidMethodologyPage from "@/pages/BidMethodologyPage"
+import TenderHomePage from "@/pages/TenderHomePage"
+import VersionHistoryPage from "@/pages/VersionHistoryPage"
 
 const WELCOME_PAGE_ID = "welcome"
 
 const initialPages = [
   { id: WELCOME_PAGE_ID, name: "Welcome", type: "welcome" },
+  { id: "rfp-area-1", name: "RFP Area", type: "rfp-area" },
+  { id: "bid-eval-1", name: "Bid Eval", type: "bid-eval" },
+  { id: "bid-detail-1", name: "Bid Detail", type: "bid-detail" },
+  { id: "notifications-1", name: "Notifications", type: "notifications" },
+  { id: "notifications-2", name: "Notifications_2", type: "notifications-2" },
+  { id: "product-demo-1", name: "Product Demo", type: "product-demo" },
+  { id: "alert-dialog-1", name: "Alert Dialog", type: "alert-dialog" },
+  { id: "bid-methodology-1", name: "Bid Methodology", type: "bid-methodology" },
+  { id: "deviations-1", name: "Deviations", type: "deviations" },
+  { id: "tender-home-1", name: "Tender Home", type: "tender-home" },
+  { id: "version-history-1", name: "Version History", type: "version-history" },
   { id: "empty-1", name: "Empty", type: "canvas" },
   { id: "example-1", name: "Example 1", type: "canvas" },
   { id: "example-2", name: "Example 2", type: "canvas" },
@@ -209,6 +231,46 @@ export default function App() {
           <SettingsPanel />
         ) : activePage?.type === "welcome" ? (
           <WelcomePage />
+        ) : activePage?.type === "notifications" ? (
+          <div className="h-full p-2">
+            <NotificationsPage />
+          </div>
+        ) : activePage?.type === "notifications-2" ? (
+          <div className="h-full p-2">
+            <Notifications2Page />
+          </div>
+        ) : activePage?.type === "product-demo" ? (
+          <ProductDemoPage />
+        ) : activePage?.type === "rfp-area" ? (
+          <div className="h-full">
+            <RfpAreaPage />
+          </div>
+        ) : activePage?.type === "bid-eval" ? (
+          <div className="h-full p-2">
+            <BidEvalPage />
+          </div>
+        ) : activePage?.type === "alert-dialog" ? (
+          <AlertDialogDemoPage />
+        ) : activePage?.type === "bid-detail" ? (
+          <div className="h-full">
+            <BidDetailPage />
+          </div>
+        ) : activePage?.type === "bid-methodology" ? (
+          <div className="h-full">
+            <BidMethodologyPage />
+          </div>
+        ) : activePage?.type === "deviations" ? (
+          <div className="h-full overflow-auto">
+            <DeviationsPage />
+          </div>
+        ) : activePage?.type === "tender-home" ? (
+          <div className="h-full">
+            <TenderHomePage />
+          </div>
+        ) : activePage?.type === "version-history" ? (
+          <div className="h-full">
+            <VersionHistoryPage />
+          </div>
         ) : (
           <CanvasPage page={activePage} />
         )}
